@@ -1,6 +1,6 @@
 # TuneTCP
 
-[![许可证: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FMichaol%2Ftunetcp&label=&icon=github&color=%23198754&message=&style=flat&tz=Asia%2FShanghai)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-254cc4)](./LICENSE) ![Badge](https://hitscounter.dev/api/hit?url=https%3A%2F%2Fgithub.com%2FMichaol%2Ftunetcp&label=&icon=github&color=%23198754&message=&style=flat&tz=Asia%2FShanghai)
 
 一个为 Linux 服务器设计的智能、交互式 TCP/UDP 网络性能优化脚本。自动启用 BBR/BBRv2 拥塞控制和 FQ 包调度器，并根据实际环境科学配置 TCP/UDP 缓冲区，充分利用服务器带宽，改善网络传输效率。
 
@@ -227,3 +227,9 @@ rm -f /etc/sysctl.d/999-net-bbr-fq.conf && sysctl --system
 - 更大的 UDP 缓冲区（QUIC/WireGuard 友好）
 - RPS/XPS 多队列负载均衡（多 vCPU 时）
 - conntrack 按内存配置（高并发连接）
+
+---
+
+## 许可证
+
+本项目采用 [MITNC-1.0](./LICENSE) 许可证。
