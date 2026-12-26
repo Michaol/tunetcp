@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  shellcheck-and-unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Run shellcheck (POSIX sh)
+        run: shellcheck -s sh tunetcp.sh tests/test_tunetcp.sh
+      - name: Run unit tests
+        run: sh tests/test_tunetcp.sh
+
+  container-dry-run:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        image:
+          - ubuntu:24.04
+          - alpine:3.20
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dry-run smoke test
+        run: sh tunetcp.sh --dry-run -m 1.92 -b 1000 -r 171 -p proxy -y
